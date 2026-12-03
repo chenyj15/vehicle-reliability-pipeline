@@ -1,0 +1,15 @@
+.git
+.github
+**/__pycache__
+**/*.pyc
+.pytest_cache
+*.egg-info
+.venv
+warehouse
+logs
+data
+out
+dashboard
+docs
+k8s
+splunk

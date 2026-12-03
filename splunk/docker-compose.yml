@@ -1,0 +1,27 @@
+# Local Splunk Enterprise for pipeline observability (free license tier).
+#   docker compose -f splunk/docker-compose.yml up -d     # UI: http://localhost:8000 (admin / $SPLUNK_PASSWORD)
+#
+# The pipeline sends logs to HEC when these are set:
+#   export VRP_SPLUNK_HEC_URL=https://localhost:8088/services/collector/event
+#   export VRP_SPLUNK_HEC_TOKEN=<same token as below>
+#   export VRP_SPLUNK_HEC_INSECURE=1      # local container uses a self-signed cert
+#
+# Splunk images are amd64-only; on Apple Silicon they run under emulation (slow but works).
+# Check the splunk/splunk image docs if startup asks for different license flags.
+services:
+  splunk:
+    image: splunk/splunk:9.4
+    platform: linux/amd64
+    container_name: vrp-splunk
+    environment:
+      SPLUNK_START_ARGS: --accept-license
+      SPLUNK_GENERAL_TERMS: --accept-sgt-current-at-splunk-com
+      SPLUNK_PASSWORD: ${SPLUNK_PASSWORD:-ChangeMe-vrp-123}
+      SPLUNK_HEC_TOKEN: ${SPLUNK_HEC_TOKEN:-8f2c1d1e-5b7a-4c3e-9d2f-1a2b3c4d5e6f}
+    ports:
+      - "8000:8000"   # web UI
+      - "8088:8088"   # HTTP Event Collector
+    volumes:
+      - splunk-var:/opt/splunk/var
+volumes:
+  splunk-var:

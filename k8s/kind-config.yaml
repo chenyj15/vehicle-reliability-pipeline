@@ -1,0 +1,9 @@
+# Local cluster for the batch demo. `make kind-up` replaces REPO_DIR with the
+# absolute repo path, so the repo's data/ folder is visible to pods at /vrp-data.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+nodes:
+  - role: control-plane
+    extraMounts:
+      - hostPath: REPO_DIR/data
+        containerPath: /vrp-data

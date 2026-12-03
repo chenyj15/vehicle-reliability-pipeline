@@ -1,0 +1,51 @@
+# Weekly run. Each run replays data/incoming; batches already in the manifest
+# are skipped, so only newly dropped batches are processed.
+#   kubectl apply -f k8s/cronjob.yaml
+#   kubectl create job --from=cronjob/vrp-weekly vrp-manual-1   # trigger now for a demo
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: vrp-weekly
+  labels: {app: vrp}
+spec:
+  schedule: "0 6 * * 1"            # Mondays 06:00
+  timeZone: "America/Chicago"
+  concurrencyPolicy: Forbid         # never two runs on one warehouse (manifest is not locked)
+  startingDeadlineSeconds: 3600
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      ttlSecondsAfterFinished: 604800
+      template:
+        metadata:
+          labels: {app: vrp}
+        spec:
+          restartPolicy: Never
+          securityContext:
+            runAsUser: 1000
+            runAsGroup: 1000
+          initContainers:
+            - name: prepare-volume
+              image: busybox:1.36
+              command: ["sh", "-c", "mkdir -p /data/warehouse /data/logs /data/incoming && chown -R 1000:1000 /data/warehouse /data/logs || true"]
+              securityContext: {runAsUser: 0}
+              volumeMounts: [{name: data, mountPath: /data}]
+          containers:
+            - name: vrp
+              image: vrp:0.1.0
+              imagePullPolicy: IfNotPresent
+              args: ["replay", "--input-dir", "/data/incoming"]
+              env:
+                - {name: VRP_WAREHOUSE, value: /data/warehouse}
+                - {name: VRP_LOG_FILE, value: /data/logs/pipeline.jsonl}
+                - {name: VRP_SPARK_MASTER, value: "local[2]"}
+                - {name: VRP_DRIVER_MEMORY, value: "2g"}
+              resources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 3Gi}
+              volumeMounts: [{name: data, mountPath: /data}]
+          volumes:
+            - name: data
+              hostPath: {path: /vrp-data, type: DirectoryOrCreate}
