@@ -289,7 +289,8 @@ batch must exit with code 3).
 - [x] The pipeline runs on the full NHTSA file: 2,271,937 rows, 13 batches, 10.3 min.
 - [x] One real finding written up, with every number reproducible (`make analysis`, see [FINDING.md](FINDING.md)).
 - [ ] A second person follows the README and gets identical gold tables.
-- [ ] Splunk failure drill recorded; K8s Job and CronJob demonstrated.
+- [x] Splunk failure drill recorded ([OBSERVABILITY.md](OBSERVABILITY.md)).
+- [ ] K8s Job and CronJob demonstrated.
 
 ## 15. Milestones
 
@@ -298,7 +299,7 @@ batch must exit with code 3).
 | 1 | Schema, bronze/silver, quarantine, quality gate | Done |
 | 2 | Manifest + idempotent writes, pytest suite, Docker, CI workflow | Done (CI green) |
 | 3 | Real NHTSA data: download, split, full replay, findings | Done; failure-week view moved to later |
-| 4 | Splunk: HEC ingestion, saved searches, failure drill recording | Planned |
+| 4 | Splunk: HEC ingestion, saved searches, failure drill recording | Done |
 | 5 | Kubernetes: Job and CronJob on kind; optional Spark-on-K8s | Planned |
 | 6 | Recall validation, production denominators, finding write-up, README polish | Planned |
 

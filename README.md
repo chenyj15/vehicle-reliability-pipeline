@@ -14,6 +14,7 @@ they concentrate.
 
 Design details and rationale: **[docs/PROPOSAL.md](docs/PROPOSAL.md)**.
 Findings from the real data: **[docs/FINDING.md](docs/FINDING.md)**.
+Splunk monitoring and a failure diagnosis: **[docs/OBSERVABILITY.md](docs/OBSERVABILITY.md)**.
 
 ## Results on real NHTSA data
 
@@ -94,14 +95,16 @@ make k8s-down
 ## Splunk
 
 ```bash
-make splunk-up   # UI http://localhost:8000 (admin / ChangeMe-vrp-123), HEC :8088
+make splunk-up   # UI http://localhost:8000/en-US/ (admin / ChangeMe-vrp-123), HEC :8088
 export VRP_SPLUNK_HEC_URL=https://localhost:8088/services/collector/event
 export VRP_SPLUNK_HEC_TOKEN=8f2c1d1e-5b7a-4c3e-9d2f-1a2b3c4d5e6f
 export VRP_SPLUNK_HEC_INSECURE=1
-make clean run-sample broken-demo
+export VRP_WAREHOUSE=out/splunk_demo VRP_LOG_FILE=logs/splunk_demo.jsonl   # keep the demo away from the real run
+make run-sample rerun-sample broken-demo
 ```
 
-Searches and the failure drill: [splunk/searches.md](splunk/searches.md).
+Walkthrough with screenshots: [docs/OBSERVABILITY.md](docs/OBSERVABILITY.md).
+All searches: [splunk/searches.md](splunk/searches.md).
 
 ## Tables
 
@@ -155,7 +158,7 @@ docs/PROPOSAL.md    design document
 - [ ] Event table in gold (group flagged cells by model-week)
 - [ ] Symptom tags from complaint text + long-window trend test (see FINDING §6)
 - [ ] Failure-week view with an immature-week flag
-- [ ] Splunk failure drill recorded
+- [x] Splunk: logs via HEC, SPL searches, failure drill ([docs/OBSERVABILITY.md](docs/OBSERVABILITY.md))
 - [ ] Kubernetes Job + CronJob demo recorded
 - [ ] Production denominators (per-100k rates)
 - [ ] Optional: Delta Lake `MERGE`, Spark on Kubernetes executors
