@@ -40,6 +40,9 @@ status: ## show the batch manifest
 export: ## rebuild gold and write CSV copies (for Tableau)
 	$(PY) -m vrp.cli gold --export-csv
 
+analysis: ## regenerate docs/results (every number in docs/FINDING.md) from ./warehouse
+	PY=$(PY) bash scripts/analysis/run_all.sh
+
 dashboard: ## start the dashboard on http://localhost:8050
 	$(PY) dashboard/app.py
 

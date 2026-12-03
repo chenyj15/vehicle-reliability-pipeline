@@ -2,7 +2,7 @@
 
 **Author:** Yunjia  
 **Date:** December 2026  
-**Status:** Phases 1–2 implemented and tested on synthetic data; later phases planned (see §15)
+**Status:** Phases 1–3 done: pipeline, CI and the full NHTSA run, with findings in [FINDING.md](FINDING.md). Phases 4–6 planned (see §15).
 
 ---
 
@@ -285,20 +285,19 @@ batch must exit with code 3).
 - [x] Rerunning any batch leaves every table unchanged (tested).
 - [x] The injected sample signal is the top-scored cohort in its week (tested).
 - [x] `pytest` passes locally (32 tests, ~2 min).
-- [ ] CI is green on GitHub.
-- [ ] `make docker-test` and `make docker-run-sample` pass on a clean machine.
-- [ ] The pipeline runs on the full NHTSA file; runtime and row counts recorded.
+- [x] CI is green on GitHub, including the tests and smoke run inside the Docker image.
+- [x] The pipeline runs on the full NHTSA file: 2,271,937 rows, 13 batches, 10.3 min.
+- [x] One real finding written up, with every number reproducible (`make analysis`, see [FINDING.md](FINDING.md)).
 - [ ] A second person follows the README and gets identical gold tables.
 - [ ] Splunk failure drill recorded; K8s Job and CronJob demonstrated.
-- [ ] One real finding written up (§18).
 
 ## 15. Milestones
 
 | Week | Deliverable | Status |
 |---|---|---|
 | 1 | Schema, bronze/silver, quarantine, quality gate | Done |
-| 2 | Manifest + idempotent writes, pytest suite, Docker, CI workflow | Done (CI/Docker need first run) |
-| 3 | Real NHTSA data: download, split, full replay; failure-week view; dashboard polish | Planned |
+| 2 | Manifest + idempotent writes, pytest suite, Docker, CI workflow | Done (CI green) |
+| 3 | Real NHTSA data: download, split, full replay, findings | Done; failure-week view moved to later |
 | 4 | Splunk: HEC ingestion, saved searches, failure drill recording | Planned |
 | 5 | Kubernetes: Job and CronJob on kind; optional Spark-on-K8s | Planned |
 | 6 | Recall validation, production denominators, finding write-up, README polish | Planned |
