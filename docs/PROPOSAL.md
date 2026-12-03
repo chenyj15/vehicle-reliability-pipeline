@@ -2,7 +2,7 @@
 
 **Author:** Yunjia  
 **Date:** December 2026  
-**Status:** Phases 1–3 done: pipeline, CI and the full NHTSA run, with findings in [FINDING.md](FINDING.md). Phases 4–6 planned (see §15).
+**Status:** Phases 1–5 done: pipeline, CI, full NHTSA run ([FINDING.md](FINDING.md)), Splunk ([OBSERVABILITY.md](OBSERVABILITY.md)) and Kubernetes ([KUBERNETES.md](KUBERNETES.md)). Phase 6 (denominators, recall join) planned.
 
 ---
 
@@ -290,7 +290,7 @@ batch must exit with code 3).
 - [x] One real finding written up, with every number reproducible (`make analysis`, see [FINDING.md](FINDING.md)).
 - [ ] A second person follows the README and gets identical gold tables.
 - [x] Splunk failure drill recorded ([OBSERVABILITY.md](OBSERVABILITY.md)).
-- [ ] K8s Job and CronJob demonstrated.
+- [x] K8s Job and CronJob demonstrated ([KUBERNETES.md](KUBERNETES.md)).
 
 ## 15. Milestones
 
@@ -300,7 +300,7 @@ batch must exit with code 3).
 | 2 | Manifest + idempotent writes, pytest suite, Docker, CI workflow | Done (CI green) |
 | 3 | Real NHTSA data: download, split, full replay, findings | Done; failure-week view moved to later |
 | 4 | Splunk: HEC ingestion, saved searches, failure drill recording | Done |
-| 5 | Kubernetes: Job and CronJob on kind; optional Spark-on-K8s | Planned |
+| 5 | Kubernetes: Job and CronJob on kind; optional Spark-on-K8s | Done (Spark-on-K8s executors not yet) |
 | 6 | Recall validation, production denominators, finding write-up, README polish | Planned |
 
 ## 16. Risks and mitigations

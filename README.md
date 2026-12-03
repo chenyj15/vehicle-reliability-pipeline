@@ -15,6 +15,7 @@ they concentrate.
 Design details and rationale: **[docs/PROPOSAL.md](docs/PROPOSAL.md)**.
 Findings from the real data: **[docs/FINDING.md](docs/FINDING.md)**.
 Splunk monitoring and a failure diagnosis: **[docs/OBSERVABILITY.md](docs/OBSERVABILITY.md)**.
+Kubernetes Job and CronJob demo: **[docs/KUBERNETES.md](docs/KUBERNETES.md)**.
 
 ## Results on real NHTSA data
 
@@ -159,7 +160,7 @@ docs/PROPOSAL.md    design document
 - [ ] Symptom tags from complaint text + long-window trend test (see FINDING §6)
 - [ ] Failure-week view with an immature-week flag
 - [x] Splunk: logs via HEC, SPL searches, failure drill ([docs/OBSERVABILITY.md](docs/OBSERVABILITY.md))
-- [ ] Kubernetes Job + CronJob demo recorded
+- [x] Kubernetes: Job, scheduled CronJob, failed-batch handling on kind ([docs/KUBERNETES.md](docs/KUBERNETES.md))
 - [ ] Production denominators (per-100k rates)
 - [ ] Optional: Delta Lake `MERGE`, Spark on Kubernetes executors
 
