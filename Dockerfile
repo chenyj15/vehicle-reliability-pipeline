@@ -40,3 +40,6 @@ RUN chown -R vrp:vrp /app
 USER vrp
 ENTRYPOINT ["python", "-m", "pytest"]
 CMD []
+
+# ---- runtime image: last stage, so `docker build .` produces this ----
+FROM base AS runtime
